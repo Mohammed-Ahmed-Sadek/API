@@ -1,64 +1,77 @@
-# ChatFlow-API-Node
+# AuthFlow API
 
-A simple AI-powered chat application built with Node.js that connects to multiple AI models through the AgentRouter API gateway.
+A secure RESTful Authentication API built with Node.js, Express, MongoDB, and JWT.
+This project provides user registration, login authentication, password hashing, and protected routes using JSON Web Tokens.
 
 ## ✨ Features
 
-* Real-time AI chat in the terminal
-* Supports multiple AI models (Claude, DeepSeek, GPT, etc.)
-* Fast HTTP requests using Axios
-* Environment variable support with dotenv
-* Clean async/await architecture
+* User Registration & Login System
+* Password Hashing using bcrypt
+* JWT Authentication & Authorization
+* Protected Routes Middleware
+* MongoDB Integration with Mongoose
+* Environment Variables Support using dotenv
+* Input Validation & Error Handling
+* Clean REST API Architecture
 
 ---
 
-# 🚀 Getting Started
+# 🚀 Technologies Used
 
-## Prerequisites
+* Node.js
+* Express.js
+* MongoDB
+* Mongoose
+* JWT (jsonwebtoken)
+* bcrypt
+* dotenv
 
-* Node.js v18 or later
-* An AgentRouter API Key → agentrouter.org
+---
 
-## Installation
+# 🔐 API Endpoints
 
-```bash
-git clone https://github.com/USERNAME/ChatFlow-API-Node.git
-cd ChatFlow-API-Node
-npm install
-```
+## Register User
 
-Open `.env` and add your API key:
+`POST /register`
+
+Create a new user account with encrypted password storage.
+
+## Login User
+
+`POST /login`
+
+Authenticate user credentials and generate JWT token.
+
+## User Profile
+
+`GET /profile`
+
+Protected route that returns authenticated user data.
+
+---
+
+# ⚙️ Environment Variables
+
+Create a `.env` file and add:
 
 ```env
-AGENT_ROUTER_API_KEY=YOUR_AGENT_ROUTER_KEY
+MONGO_URI=your_mongodb_connection
+JWT_SECRET=your_secret_key
+PORT=3000
 ```
 
-Then run:
+---
+
+# ▶️ Run The Project
 
 ```bash
+npm install
 node index.js
 ```
 
-# 💬 Usage
-
-Type your message directly in the terminal and receive AI-generated responses instantly.
-
-Example:
+Server will start on:
 
 ```bash
-You: Hello
-AI: Hi! How can I help you today?
+http://localhost:3000
 ```
 
----
-
-# 🛠 Technologies Used
-
-* Node.js
-* Axios
-* dotenv
-* AgentRouter API
-
-# 📄 License
-
-This project is licensed under the MIT License.
